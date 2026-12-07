@@ -1,0 +1,19 @@
+# Copy to the root of your repository as .ai-review.toml.
+# Every key is optional. See docs/configuration.md.
+
+[review]
+# critical | major | minor
+min_severity = "minor"
+min_confidence = 0.7
+max_comments = 10
+
+# Project-specific guidance for the reviewer.
+instructions = """
+This is a Django app. Querysets are lazy; watch for N+1 queries in loops.
+All money values are Decimal. Never compare floats for equality.
+Do not comment on style, naming or missing docstrings.
+"""
+
+[files]
+# Added to the built-in ignore list (lockfiles, minified files, dist/, build/, vendor/).
+ignore = ["*/migrations/*", "tests/fixtures/*", "*.snap"]
