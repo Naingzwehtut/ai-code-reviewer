@@ -14,6 +14,8 @@ before it's posted: it has to be on a line the PR added, above a
 confidence floor, not a duplicate, and within a comment budget. Style nits are
 out of scope.
 
+What a local run looks like (illustrative output):
+
 ```text
 ✗ app/users.py:2  [critical security] SQL injection via f-string
     `email` is interpolated into the query. Any caller passing user input can
