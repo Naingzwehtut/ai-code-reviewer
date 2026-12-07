@@ -1,0 +1,58 @@
+name: "AI Code Reviewer"
+description: "Review pull requests with Claude: inline comments on real bugs, security and reliability issues."
+author: "Naingzwehtut"
+branding:
+  icon: "eye"
+  color: "blue"
+
+inputs:
+  anthropic-api-key:
+    description: "Anthropic API key (store it as a secret)."
+    required: true
+  github-token:
+    description: "Token used to read the PR and post the review."
+    default: ${{ github.token }}
+  model:
+    description: "Claude model ID."
+    default: "claude-opus-5-5"
+  min-severity:
+    description: "Lowest severity to comment on: critical, major or minor."
+    default: "minor"
+  min-confidence:
+    description: "Drop findings below this confidence (0-1)."
+    default: "0.6"
+  max-comments:
+    description: "Maximum inline comments per review."
+    default: "15"
+  fail-on:
+    description: "Fail the check if an issue of this severity or worse is found (critical, major, minor). Empty to never fail."
+    default: ""
+  post-review:
+    description: "Post the review on the pull request. Set false to only write the job summary."
+    default: "true"
+  review-drafts:
+    description: "Also review draft pull requests."
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+    - name: Install ai-code-reviewer
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - name: Review pull request
+      shell: bash
+      run: python -m ai_reviewer.action
+      env:
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        AI_REVIEW_MODEL: ${{ inputs.model }}
+        AI_REVIEW_MIN_SEVERITY: ${{ inputs.min-severity }}
+        AI_REVIEW_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
+        AI_REVIEW_MAX_COMMENTS: ${{ inputs.max-comments }}
+        AI_REVIEW_FAIL_ON: ${{ inputs.fail-on }}
+        AI_REVIEW_POST: ${{ inputs.post-review }}
+        AI_REVIEW_REVIEW_DRAFTS: ${{ inputs.review-drafts }}
