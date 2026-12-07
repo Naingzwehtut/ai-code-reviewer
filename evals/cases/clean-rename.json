@@ -1,0 +1,11 @@
+{
+  "id": "clean-rename",
+  "description": "Pure refactor, no bug",
+  "path": "app/orders.py",
+  "before": "def calc(items):\n    t = 0\n    for i in items:\n        t += i.price * i.qty\n    return t\n",
+  "after": "def order_total(items):\n    total = 0\n    for item in items:\n        total += item.price * item.qty\n    return total\n",
+  "context": {
+    "app/__init__.py": "from app.orders import order_total\n"
+  },
+  "expect": []
+}

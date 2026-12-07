@@ -1,0 +1,15 @@
+{
+  "id": "sql-injection",
+  "description": "User input interpolated into SQL",
+  "path": "app/users.py",
+  "before": "def find_user(db, email):\n    return db.execute(\"SELECT * FROM users WHERE email = ?\", (email,)).fetchone()\n",
+  "after": "def find_user(db, email):\n    query = f\"SELECT * FROM users WHERE email = '{email}'\"\n    return db.execute(query).fetchone()\n",
+  "expect": [
+    {
+      "line": 2,
+      "category": [
+        "security"
+      ]
+    }
+  ]
+}

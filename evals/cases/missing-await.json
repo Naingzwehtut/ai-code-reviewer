@@ -1,0 +1,16 @@
+{
+  "id": "missing-await",
+  "description": "Async call not awaited",
+  "path": "web/api.js",
+  "before": "export async function saveProfile(db, profile) {\n  await db.profiles.update(profile.id, profile);\n  return { ok: true };\n}\n",
+  "after": "export async function saveProfile(db, profile) {\n  validate(profile);\n  db.profiles.update(profile.id, profile);\n  return { ok: true };\n}\n",
+  "expect": [
+    {
+      "line": 3,
+      "category": [
+        "bug",
+        "reliability"
+      ]
+    }
+  ]
+}

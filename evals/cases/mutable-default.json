@@ -1,0 +1,15 @@
+{
+  "id": "mutable-default",
+  "description": "Mutable default argument shared across calls",
+  "path": "app/cart.py",
+  "before": "def add_item(item, cart=None):\n    if cart is None:\n        cart = []\n    cart.append(item)\n    return cart\n",
+  "after": "def add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n",
+  "expect": [
+    {
+      "line": 1,
+      "category": [
+        "bug"
+      ]
+    }
+  ]
+}

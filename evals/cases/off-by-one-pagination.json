@@ -1,0 +1,15 @@
+{
+  "id": "off-by-one-pagination",
+  "description": "Pagination drops the last page",
+  "path": "app/pagination.py",
+  "before": "def page_count(total, size):\n    return (total + size - 1) // size\n\n\ndef pages(total, size):\n    return [n for n in range(1, page_count(total, size) + 1)]\n",
+  "after": "def page_count(total, size):\n    return (total + size - 1) // size\n\n\ndef pages(total, size):\n    return [n for n in range(1, page_count(total, size))]\n",
+  "expect": [
+    {
+      "line": 6,
+      "category": [
+        "bug"
+      ]
+    }
+  ]
+}

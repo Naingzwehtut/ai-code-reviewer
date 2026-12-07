@@ -1,0 +1,16 @@
+{
+  "id": "js-map-no-return",
+  "description": "Arrow function with braces returns undefined",
+  "path": "web/format.js",
+  "before": "export function labels(items) {\n  return items.map((item) => item.name.toUpperCase());\n}\n",
+  "after": "export function labels(items) {\n  return items.map((item) => {\n    const name = item.name.trim();\n    name.toUpperCase();\n  });\n}\n",
+  "expect": [
+    {
+      "line": 4,
+      "category": [
+        "bug"
+      ],
+      "window": 2
+    }
+  ]
+}

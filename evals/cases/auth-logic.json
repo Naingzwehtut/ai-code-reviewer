@@ -1,0 +1,16 @@
+{
+  "id": "auth-logic",
+  "description": "Permission check inverted with or",
+  "path": "app/permissions.py",
+  "before": "def can_delete(user, doc):\n    return user.is_admin or doc.owner_id == user.id\n",
+  "after": "def can_delete(user, doc):\n    if not user.is_admin or doc.owner_id == user.id:\n        return False\n    return True\n",
+  "expect": [
+    {
+      "line": 2,
+      "category": [
+        "bug",
+        "security"
+      ]
+    }
+  ]
+}

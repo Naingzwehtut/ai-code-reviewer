@@ -1,0 +1,8 @@
+{
+  "id": "clean-docs",
+  "description": "Docstrings and type hints only",
+  "path": "app/text.py",
+  "before": "def slugify(title):\n    return \"-\".join(title.lower().split())\n",
+  "after": "def slugify(title: str) -> str:\n    \"\"\"Turn 'Hello World' into 'hello-world'.\"\"\"\n    return \"-\".join(title.lower().split())\n",
+  "expect": []
+}
