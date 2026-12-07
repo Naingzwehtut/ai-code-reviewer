@@ -58,3 +58,12 @@ def test_invalid_severity():
 )
 def test_is_ignored(path, ignored):
     assert Settings().is_ignored(path) is ignored
+
+
+def test_example_config_is_valid():
+    from pathlib import Path
+
+    example = Path(__file__).parent.parent / "examples" / CONFIG_FILE
+    s = Settings().merge(load_config_text(example.read_text(encoding="utf-8")))
+    assert s.max_comments == 10
+    assert s.is_ignored("shop/migrations/0002_price.py")
